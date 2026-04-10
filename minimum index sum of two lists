@@ -1,0 +1,28 @@
+class Solution {
+public:
+    vector<string> findRestaurant(vector<string>& list1, vector<string>& list2) {
+        unordered_map<string, int> f1, f2{};
+        for(int i = 0; i < list1.size(); ++i)
+            f1.insert(make_pair(list1[i], i));
+
+        for(int i = 0; i < list2.size(); ++i)
+            f2.insert(make_pair(list2[i], i));
+
+        sort(list1.begin(), list1.end());
+        sort(list2.begin(), list2.end());
+        vector<string> v_is{};
+        set_intersection(list1.begin(), list1.end(), list2.begin(), list2.end(),
+                        back_inserter(v_is));
+
+        int mn = 2000;
+        for(string str : v_is)
+            mn = min(mn, f1[str]+f2[str]);
+
+        vector<string> ans{};
+        for(string str : v_is)
+            if(f1[str]+f2[str] == mn)
+                ans.push_back(str);
+
+        return ans;
+    }
+};
