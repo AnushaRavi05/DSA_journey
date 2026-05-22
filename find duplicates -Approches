@@ -1,0 +1,9 @@
+four approaches 
+approach 1
+brute force using two loops with time complexity O(n^2)
+approach 2
+sorting and checking adjacent elements to find duplicates with complexity O(n log n)
+approach 3
+using hashset that stores  element and search for the duplicates with complexity O(n)
+approach 4
+using hashmap that keeps track of number of occurences and search for the duplicates with complexity O(n)
