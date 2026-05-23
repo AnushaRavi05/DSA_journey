@@ -1,0 +1,12 @@
+Approach-1 sorting with complexity O(n log n)
+sort the elements then get the size of the array or vector the element at the place of n/2 index is the majority element 
+because the element that occurs more than n/2 times is at the middle of the array or vector
+Approach-2 Hashmap with complexity O(n)
+build the hashmap first then reduce the size to n/2 now using auto for loop iterate the key value pairs in the hashmap 
+if x.second > n then retun the x.first as the majority element 
+Approach 3 moore voting algorithm with complexity O(n) 
+as it traverses the array at once and does not change the original order of elements
+set count =0 and candidate = arbitrary value 
+rule 1: if the count is 0 set current value as candidate value and increment the count by 1
+rule 2: if the candidate and current value are same increment count by 1
+rule 3:if the candidate and current value are different decrement count by 1
