@@ -1,3 +1,4 @@
+Approach 1 -sorting with complexity O(n log n)
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
@@ -6,3 +7,50 @@ public:
         return nums[n/2];
     }
 };
+
+Approach-2 Hashmap with complexity O(n)
+
+class Solution{
+public:
+    int majorityElement(vector<int>& nums){
+
+      unordered_map<int,int>m;
+        int n=nums.size();
+        for(int i=0;i<n;i++)
+            {
+                m[nums[i]]++;
+                }
+                n=n/2;
+                    for(auto x:m)
+                    {
+                        if(x.second>n)
+                            {
+                                return x.first;
+                            }}
+                        return 0;
+                    }};
+
+Approch 3 -Moore voting algorithm with complexity O(n) 
+
+class solution{
+   public:
+        int majorityElement(vector<int>& nums)
+    {
+        int count,candidate=1;
+        for(int num:nums){
+
+        if(count=0)
+            {
+                candidate=num;
+            }
+            else if(candidate=num)
+            {
+                count++;
+        }
+            else
+                {
+                    count--;
+            }}
+        return candidate;
+        }};
+
