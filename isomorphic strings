@@ -1,0 +1,69 @@
+Approach 1:TWO HASHMAPS T:C-O(n),S:C-O(26)~O(1)
+
+class Solution {
+  public:
+    bool areIsomorphic(string s1, string s2) {
+
+        unordered_map<char,char> mp1;
+        unordered_map<char,char> mp2;
+
+        for(int i=0;i<s1.size();i++)
+        {
+            char c1 = s1[i];
+            char c2 = s2[i];
+
+            if(mp1.count(c1))
+            {
+                if(mp1[c1] != c2)
+                    return false;
+            }
+            else
+            {
+                mp1[c1] = c2;
+            }
+
+            if(mp2.count(c2))
+            {
+                if(mp2[c2] != c1)
+                    return false;
+            }
+            else
+            {
+                mp2[c2] = c1;
+            }
+        }
+
+        return true;
+    }
+};
+
+APPROACH 2:USING ARRAYS since lowercase letters only involved 
+T:C-O(n),S:C-O(1)
+
+class Solution {
+  public:
+    bool areIsomorphic(string s1, string s2) {
+
+        char map1[26] = {0};
+        char map2[26] = {0};
+
+        for(int i = 0; i < s1.size(); i++)
+        {
+            int a = s1[i] - 'a';
+            int b = s2[i] - 'a';
+
+            if(map1[a] == 0 && map2[b] == 0)
+            {
+                map1[a] = s2[i];
+                map2[b] = s1[i];
+            }
+            else
+            {
+                if(map1[a] != s2[i] || map2[b] != s1[i])
+                    return false;
+            }
+        }
+
+        return true;
+    }
+};
