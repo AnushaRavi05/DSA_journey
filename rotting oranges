@@ -2,68 +2,72 @@ class Solution {
 public:
     int orangesRotting(vector<vector<int>>& grid) {
 
-        int m = grid.size();
-        int n = grid[0].size();
+        int n = grid.size();
+        int m = grid[0].size();
 
-        queue<pair<int,int>> q;
+        queue<pair<pair<int,int>,int>> q;
 
-        int fresh = 0;
+        vector<vector<int>> vis(n, vector<int>(m, 0));
 
-        for(int i = 0; i < m; i++) {
-            for(int j = 0; j < n; j++) {
+        int cntFresh = 0;
 
+        for(int i = 0; i < n; i++)
+        {
+            for(int j = 0; j < m; j++)
+            {
                 if(grid[i][j] == 2)
-                    q.push({i, j});
+                {
+                    q.push({{i,j},0});
+                    vis[i][j] = 2;
+                }
+                else
+                {
+                    vis[i][j] = 0;
+                }
 
-                else if(grid[i][j] == 1)
-                    fresh++;
+                if(grid[i][j] == 1)
+                    cntFresh++;
             }
         }
 
-        if(fresh == 0)
-            return 0;
+        int tm = 0;
+        int cnt = 0;
 
-        int minutes = 0;
+        int drow[] = {-1,0,1,0};
+        int dcol[] = {0,1,0,-1};
 
-        int dr[] = {-1, 1, 0, 0};
-        int dc[] = {0, 0, -1, 1};
+        while(!q.empty())
+        {
+            int r = q.front().first.first;
+            int c = q.front().first.second;
+            int t = q.front().second;
 
-        while(!q.empty()) {
+            q.pop();
 
-            int size = q.size();
-            int rottenThisMinute = 0;
+            tm = max(tm, t);
 
-            while(size--) {
+            for(int i = 0; i < 4; i++)
+            {
+                int nr = r + drow[i];
+                int nc = c + dcol[i];
 
-                auto curr = q.front();
-                q.pop();
+                if(nr >= 0 && nr < n &&
+                   nc >= 0 && nc < m &&
+                   vis[nr][nc] == 0 &&
+                   grid[nr][nc] == 1)
+                {
+                    q.push({{nr,nc}, t + 1});
 
-                int row = curr.first;
-                int col = curr.second;
+                    vis[nr][nc] = 2;
 
-                for(int i = 0; i < 4; i++) {
-
-                    int nr = row + dr[i];
-                    int nc = col + dc[i];
-
-                    if(nr >= 0 && nr < m &&
-                       nc >= 0 && nc < n &&
-                       grid[nr][nc] == 1) {
-
-                        grid[nr][nc] = 2;
-                        fresh--;
-
-                        q.push({nr, nc});
-
-                        rottenThisMinute = 1;
-                    }
+                    cnt++;
                 }
             }
-
-            if(rottenThisMinute)
-                minutes++;
         }
 
-        return fresh == 0 ? minutes : -1;
+        if(cnt != cntFresh)
+            return -1;
+
+        return tm;
     }
 };
