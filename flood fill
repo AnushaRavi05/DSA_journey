@@ -1,3 +1,14 @@
+| Feature                 | DFS                            | BFS                  |
+| ----------------------- | ------------------------------ | -------------------- |
+| Data Structure          | Recursion/Stack                | Queue                |
+| Time Complexity         | **O(m × n)**                   | **O(m × n)**         |
+| Space Complexity        | **O(m × n)** (recursion stack) | **O(m × n)** (queue) |
+| Best Case Space         | O(1)                           | O(1)                 |
+| Risk                    | Stack Overflow for large grids | No recursion risk    |
+| Code Length             | Shorter                        | Slightly longer      |
+| Preferred in Interviews | Very common                    | Also accepted        |
+
+
 class Solution {
 public:
 
