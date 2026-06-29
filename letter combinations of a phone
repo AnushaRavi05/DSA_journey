@@ -1,0 +1,38 @@
+class Solution {
+public:
+    vector<string> ans;
+
+    void solve(string digits, vector<string> &mapping, int index, string output) {
+
+        if (index == digits.length()) {
+            ans.push_back(output);
+            return;
+        }
+
+        int digit = digits[index] - '0';
+        string letters = mapping[digit];
+
+        for (int i = 0; i < letters.length(); i++) {
+            output.push_back(letters[i]);
+            solve(digits, mapping, index + 1, output);
+            output.pop_back(); // Backtrack
+        }
+    }
+
+    vector<string> letterCombinations(string digits) {
+
+        if (digits.empty())
+            return ans;
+
+        vector<string> mapping = {
+            "", "", "abc", "def", "ghi",
+            "jkl", "mno", "pqrs", "tuv", "wxyz"
+        };
+
+        string output = "";
+
+        solve(digits, mapping, 0, output);
+
+        return ans;
+    }
+};
