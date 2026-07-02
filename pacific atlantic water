@@ -1,0 +1,61 @@
+class Solution {
+public:
+    int m, n;
+    vector<vector<bool>> pacific, atlantic;
+    vector<vector<int>> ans;
+    int dir[4][2] = {{1,0},{-1,0},{0,1},{0,-1}};
+
+    void dfs(vector<vector<int>>& heights, int r, int c,
+             vector<vector<bool>>& vis) {
+
+        vis[r][c] = true;
+
+        for(int i = 0; i < 4; i++) {
+            int nr = r + dir[i][0];
+            int nc = c + dir[i][1];
+
+            if(nr >= 0 && nr < m &&
+               nc >= 0 && nc < n &&
+               !vis[nr][nc] &&
+               heights[nr][nc] >= heights[r][c]) {
+
+                dfs(heights, nr, nc, vis);
+            }
+        }
+    }
+
+    vector<vector<int>> pacificAtlantic(vector<vector<int>>& heights) {
+
+        m = heights.size();
+        n = heights[0].size();
+
+        pacific.assign(m, vector<bool>(n, false));
+        atlantic.assign(m, vector<bool>(n, false));
+
+        // Pacific Ocean (Top Row)
+        for(int j = 0; j < n; j++)
+            dfs(heights, 0, j, pacific);
+
+        // Pacific Ocean (Left Column)
+        for(int i = 0; i < m; i++)
+            dfs(heights, i, 0, pacific);
+
+        // Atlantic Ocean (Bottom Row)
+        for(int j = 0; j < n; j++)
+            dfs(heights, m - 1, j, atlantic);
+
+        // Atlantic Ocean (Right Column)
+        for(int i = 0; i < m; i++)
+            dfs(heights, i, n - 1, atlantic);
+
+        for(int i = 0; i < m; i++) {
+            for(int j = 0; j < n; j++) {
+                if(pacific[i][j] && atlantic[i][j]) {
+                    ans.push_back({i, j});
+                }
+            }
+        }
+
+        return ans;
+    }
+};
