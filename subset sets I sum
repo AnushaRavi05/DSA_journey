@@ -1,0 +1,29 @@
+class Solution {
+public:
+
+    void solve(int index, int sum, vector<int>& nums,
+               vector<int>& ans) {
+
+        if (index == nums.size()) {
+            ans.push_back(sum);
+            return;
+        }
+
+        // Take
+        solve(index + 1, sum + nums[index], nums, ans);
+
+        // Don't Take
+        solve(index + 1, sum, nums, ans);
+    }
+
+    vector<int> subsetSums(vector<int>& nums) {
+
+        vector<int> ans;
+
+        solve(0, 0, nums, ans);
+
+        sort(ans.begin(), ans.end());
+
+        return ans;
+    }
+};
