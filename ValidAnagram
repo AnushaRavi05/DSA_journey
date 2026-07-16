@@ -1,24 +1,64 @@
+approach 1:brute force 
+if two strings are anagrams after sorting they become identical but sorting takes O(n log n) and space complexity is O(1)
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-        if(s.size()!=t.size())
-        return false;
-
-        int freq[26]={0};
-
-        for(char ch:s)
-        freq[ch-'a']++;
-
-        for(char ch:t)
-        freq[ch-'a']--;
-
-        for(int i=0;i<26;i++)
-        {
-            if(freq[i]!=0)
+        if(s.length()!=t.length())
             return false;
-        }
-        return true;
-    }
-    };
 
-        
+                sort(s.begin(),s.end());
+                sort(t.begin(),t.end());
+
+                if(s==t)
+                return true;
+                else
+                false;
+}
+
+Approach 2-Frequency array cuz there are only lowercase letters
+class Solution {
+public:
+    bool isAnagram(string s, string t) {
+                    if(s.length()!=t.length())
+                    return false;
+                    int freq[26]={0};
+                    for(int s:ch)
+                    {
+                        int freq[ch-'a']++;
+                    }
+                    for(int t:ch)
+                    {
+                        int freq[ch-'a']--;
+                        }
+                    for(int i=0;i<26;i++) {
+                            if(freq[i]!=0;
+                            return false;
+                            else
+                            return true;}};
+
+Approach 3-using hashmap when it includes both lowercase and uppercaase letters
+
+class Solution {
+public:
+    bool isAnagram(string s, string t) {
+     if(s.length()!=t.length())
+                    return false;
+
+    unordered_map<char,int>mp;
+
+    for(int ch:s)
+    {
+        mp[ch]++;
+    }
+    for(int ch:t)
+    {
+    mp[ch]--;
+    }
+    for(auto x:mp)
+    {
+        if(mp.second!=0)
+        return false;
+    }
+                return true;
+}};
+
