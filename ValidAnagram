@@ -15,7 +15,7 @@ public:
                 false;
 }
 
-Approach 2-Frequency array cuz there are only lowercase letters
+Approach 2-Frequency array cuz there are only lowercase letters time complexity-o(n) space-o(26)=o(1)
 class Solution {
 public:
     bool isAnagram(string s, string t) {
@@ -37,6 +37,11 @@ public:
                             return true;}};
 
 Approach 3-using hashmap when it includes both lowercase and uppercaase letters
+Average Time : O(n)
+Worst Time   : O(n²) (rare, due to hash collisions)
+Space        : O(k)
+
+k = number of distinct characters
 
 class Solution {
 public:
