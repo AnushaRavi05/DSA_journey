@@ -1,9 +1,74 @@
 four approaches 
 approach 1
 brute force using two loops with time complexity O(n^2)
+for(int i=0;i<n;i++)
+{
+for(int j=i+1;j<n;j++)
+{
+if(nums[i]==nums[j]);
+{
+return true;
+}}
+return false;
+}
+
 approach 2
-sorting and checking adjacent elements to find duplicates with complexity O(n log n)
+sorting and checking adjacent elements to find duplicates with complexity O(n log n) ans space complexity o(1)
+while sorting ,the duplicate elements become adjacent to each other so we check arr[i]==arr[i-1]
+if yes return true else return false
+
+class Solution {
+public:
+    bool containsDuplicate(vector<int>& nums) {
+
+        sort(nums.begin(), nums.end());
+
+        for(int i = 1; i < nums.size(); i++)
+        {
+            if(nums[i] == nums[i - 1])
+                return true;
+        }
+
+        return false;
+    }
+};
+
 approach 3
-using hashset that stores  element and search for the duplicates with complexity O(n)
+using hashset that stores  element and search for the duplicates with complexity O(n) ans space complexity O(n)
+for each operation o(1) and loop runs for n times so o(n*1) 
+class Solution {
+public:
+    bool containsDuplicate(vector<int>& nums) {
+        set<int>st;
+        for(int num:nums)
+        {
+            if(st.find(num)!=st.end())
+            return true;
+
+            st.insert(num);
+        }
+        return false;
+        }
+
+    };
+
 approach 4
-using hashmap that keeps track of number of occurences and search for the duplicates with complexity O(n)
+using hashmap that keeps track of number of occurences and search for the duplicates with complexity O(n logn) and space complexity O(n)
+the loop runs for n times and each operation in a hasmap takes o(logn) so the overall time complexity is o(n*logn)
+class Solution {
+public:
+    bool containsDuplicate(vector<int>& nums) {
+
+        map<int,int> mp;
+
+        for(int num : nums)
+        {
+            mp[num]++;
+
+            if(mp[num] > 1)
+                return true;
+        }
+
+        return false;
+    }
+};
