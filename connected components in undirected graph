@@ -1,0 +1,41 @@
+class Solution {
+  public:
+    
+    void dfs(int node, vector<int> adj[], vector<int> &vis, vector<int> &component) {
+        vis[node] = 1;
+        component.push_back(node);
+        
+        for (int it : adj[node]) {
+            if (!vis[it]) {
+                dfs(it, adj, vis, component);
+            }
+        }
+    }
+    
+    vector<vector<int>> getComponents(int V, vector<vector<int>>& edges) {
+        
+        vector<int> adj[V];
+        
+        // Build adjacency list
+        for (auto it : edges) {
+            int u = it[0];
+            int v = it[1];
+            
+            adj[u].push_back(v);
+            adj[v].push_back(u);
+        }
+        
+        vector<int> vis(V, 0);
+        vector<vector<int>> ans;
+        
+        for (int i = 0; i < V; i++) {
+            if (!vis[i]) {
+                vector<int> component;
+                dfs(i, adj, vis, component);
+                ans.push_back(component);
+            }
+        }
+        
+        return ans;
+    }
+};
