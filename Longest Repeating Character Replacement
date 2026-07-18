@@ -1,0 +1,86 @@
+1. Brute Force Algorithm — O(n³)
+Idea
+
+Generate every possible substring. For each substring, calculate the frequency of each character from scratch and check if it can be converted into all the same character using at most k replacements.
+
+Algorithm
+Initialize answer = 0.
+Choose every possible starting index i.
+Choose every possible ending index j (where j ≥ i).
+Create a frequency array of size 26 and initialize it to 0.
+Traverse the substring from i to j.
+Count the frequency of each character.
+Find the character with the maximum frequency (maxFreq).
+
+Calculate:
+
+replacementsNeeded = substringLength - maxFreq
+If replacementsNeeded <= k,
+Update answer with the maximum substring length.
+After checking all substrings, return answer.
+Time Complexity
+O(n³)
+2. Better Algorithm — O(n²)
+Idea
+
+Instead of recalculating frequencies for every substring, keep updating the frequency array while expanding the substring.
+
+Algorithm
+Initialize answer = 0.
+Choose every starting index i.
+Create a frequency array and set all values to 0.
+Initialize maxFreq = 0.
+Expand the substring by moving j from i to the end.
+Increase the frequency of s[j].
+Update maxFreq if the current character's frequency becomes larger.
+
+Calculate:
+
+replacementsNeeded = (j - i + 1) - maxFreq
+If replacementsNeeded <= k,
+Update answer.
+Continue expanding until the end of the string.
+Return answer.
+Time Complexity
+O(n²)
+3. Optimal Algorithm (Sliding Window) — O(n)
+Idea
+
+Maintain a window that is always valid. Expand the window using the right pointer. If the window becomes invalid, shrink it using the left pointer.
+
+Algorithm
+Initialize:
+left = 0
+answer = 0
+maxFreq = 0
+Frequency array of size 26 with all zeros.
+Move the right pointer from left to right through the string.
+Increase the frequency of the current character.
+Update maxFreq if the current character frequency is greater.
+
+Calculate:
+
+windowSize = right - left + 1
+replacementsNeeded = windowSize - maxFreq
+If replacementsNeeded > k,
+Decrease the frequency of the character at left.
+Move left one step to the right.
+Repeat until the window becomes valid.
+
+Once the window is valid, update:
+
+answer = max(answer, windowSize)
+Continue until the right pointer reaches the end.
+Return answer.
+Time Complexity
+O(n)
+Interview Summary
+Brute Force: Generate every substring → Count frequencies from scratch → Check if replacements ≤ k.
+Better: Generate every substring → Update frequencies while expanding → Avoid recounting.
+Optimal: Use a sliding window → Expand the window → If (window size - maximum frequency) > k, shrink the window → Keep track of the maximum valid window length.
+
+The key observation in the optimal approach is:
+
+Replacements Needed = Window Size - Maximum Frequency
+
+If this value is less than or equal to k, the current window can be converted into a substring of identical characters. Otherwise, shrink the window from the left. This single condition drives the entire sliding window algorithm.
