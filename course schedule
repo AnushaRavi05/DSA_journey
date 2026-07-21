@@ -1,7 +1,7 @@
 This problem is about detecting a cycle in a directed graph.
 
 * Each course = a node.
-* A prerequisite `[a, b]` means: `b → a` (edge from `b` to `a`).
+* A prerequisite [a, b] means: b → a (edge from b to a).
 * If there is a cycle, it is impossible to complete all courses.
 * If there is no cycle, all courses can be completed.
 
@@ -9,15 +9,15 @@ The best approach is BFS (Kahn's Algorithm / Topological Sort)
 
 
 1. Create an adjacency list.
-2. Compute **indegree** of every node.
-3. Push all nodes with indegree `0` into a queue.
+2. Compute indegree of every node.
+3. Push all nodes with indegree 0 into a queue.
 4. Remove nodes one by one:
 
    * Increase count of processed courses.
    * Reduce indegree of neighbors.
-   * If neighbor indegree becomes `0`, push it into queue.
-5. If processed count equals `numCourses`, return `true`.
-   Otherwise return `false`.
+   * If neighbor indegree becomes 0, push it into queue.
+5. If processed count equals numCourses, return true.
+   Otherwise return false.
 
 
 class Solution {
@@ -27,7 +27,7 @@ public:
         vector<vector<int> > adj(numCourses);
         vector<int> indegree(numCourses, 0);
 
-        // Build graph
+       
         for(int i = 0; i < prerequisites.size(); i++) {
             int a = prerequisites[i][0];
             int b = prerequisites[i][1];
@@ -38,7 +38,7 @@ public:
 
         queue<int> q;
 
-        // Push nodes with indegree 0
+      
         for(int i = 0; i < numCourses; i++) {
             if(indegree[i] == 0) {
                 q.push(i);
@@ -67,10 +67,11 @@ public:
         return count == numCourses;
     }
 };
+
 Time Complexity
 
-* Building graph: `O(E)`
-* BFS: `O(V + E)`
+Building graph: O(E)
+BFS: O(V + E)
 
 Overall:
 O(V + E)
