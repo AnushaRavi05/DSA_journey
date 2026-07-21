@@ -1,0 +1,78 @@
+This problem is about detecting a cycle in a directed graph.
+
+* Each course = a node.
+* A prerequisite `[a, b]` means: `b → a` (edge from `b` to `a`).
+* If there is a cycle, it is impossible to complete all courses.
+* If there is no cycle, all courses can be completed.
+
+The best approach is BFS (Kahn's Algorithm / Topological Sort)
+
+
+1. Create an adjacency list.
+2. Compute **indegree** of every node.
+3. Push all nodes with indegree `0` into a queue.
+4. Remove nodes one by one:
+
+   * Increase count of processed courses.
+   * Reduce indegree of neighbors.
+   * If neighbor indegree becomes `0`, push it into queue.
+5. If processed count equals `numCourses`, return `true`.
+   Otherwise return `false`.
+
+
+class Solution {
+public:
+    bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
+
+        vector<vector<int> > adj(numCourses);
+        vector<int> indegree(numCourses, 0);
+
+        // Build graph
+        for(int i = 0; i < prerequisites.size(); i++) {
+            int a = prerequisites[i][0];
+            int b = prerequisites[i][1];
+
+            adj[b].push_back(a);
+            indegree[a]++;
+        }
+
+        queue<int> q;
+
+        // Push nodes with indegree 0
+        for(int i = 0; i < numCourses; i++) {
+            if(indegree[i] == 0) {
+                q.push(i);
+            }
+        }
+
+        int count = 0;
+
+        while(!q.empty()) {
+            int node = q.front();
+            q.pop();
+
+            count++;
+
+            for(int i = 0; i < adj[node].size(); i++) {
+                int next = adj[node][i];
+
+                indegree[next]--;
+
+                if(indegree[next] == 0) {
+                    q.push(next);
+                }
+            }
+        }
+
+        return count == numCourses;
+    }
+};
+Time Complexity
+
+* Building graph: `O(E)`
+* BFS: `O(V + E)`
+
+Overall:
+O(V + E)
+ Space Complexity
+O(V + E)
