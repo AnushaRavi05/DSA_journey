@@ -55,3 +55,16 @@ If newDist < dist[adjNode]:
 Update dist[adjNode].
 Push {newDist, adjNode} into the priority queue.
 Return the dist array
+
+
+Time Complexity
+Priority Queue Operations: O(log V)
+Each edge can cause at most one useful relaxation.
+
+Overall: O((V + E) log V)
+
+Space Complexity
+Distance array: O(V)
+Priority queue: O(V) (up to O(E) entries may exist due to duplicates)
+
+Overall: O(V + E)
