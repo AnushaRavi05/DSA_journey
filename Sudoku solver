@@ -1,0 +1,82 @@
+Main Idea
+
+Instead of solving everything at once:
+
+Find the first empty cell.
+Try placing numbers 1 to 9.
+If a number is valid:
+Place it.
+Solve the remaining board.
+If later you get stuck:
+Remove the number.
+Try the next one.
+
+This is exactly Backtracking.
+
+The key difference in Sudoku is that the validity check requires verifying the row, column, and 3×3 box before making a recursive call.
+
+class Solution {
+public:
+    bool row[9][10] = {false};
+    bool col[9][10] = {false};
+    bool box[9][10] = {false};
+
+    bool solve(vector<vector<char>>& board) {
+
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9; j++) {
+
+                if (board[i][j] == '.') {
+
+                    int boxIndex = (i / 3) * 3 + (j / 3);
+
+                    for (int num = 1; num <= 9; num++) {
+
+                        if (!row[i][num] && !col[j][num] && !box[boxIndex][num]) {
+
+                            board[i][j] = num + '0';
+
+                            row[i][num] = true;
+                            col[j][num] = true;
+                            box[boxIndex][num] = true;
+
+                            if (solve(board))
+                                return true;
+
+                            board[i][j] = '.';
+
+                            row[i][num] = false;
+                            col[j][num] = false;
+                            box[boxIndex][num] = false;
+                        }
+                    }
+
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    void solveSudoku(vector<vector<char>>& board) {
+
+        // Initialize the row, column, and box arrays
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9; j++) {
+
+                if (board[i][j] != '.') {
+
+                    int num = board[i][j] - '0';
+                    int boxIndex = (i / 3) * 3 + (j / 3);
+
+                    row[i][num] = true;
+                    col[j][num] = true;
+                    box[boxIndex][num] = true;
+                }
+            }
+        }
+
+        solve(board);
+    }
+};
