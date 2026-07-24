@@ -1,0 +1,52 @@
+Concept
+
+This is a Backtracking (Recursion) problem.
+
+At every index, we have two choices:
+
+Take the current element.
+Add it to the current combination.
+Since we can reuse the same element, stay at the same index.
+Don't take the current element.
+Move to the next index.
+
+
+
+class Solution {
+public:
+    vector<vector<int> > ans;
+
+    void solve(int index, vector<int>& candidates, int target,
+               vector<int>& temp) {
+
+        if (target == 0) {
+            ans.push_back(temp);
+            return;
+        }
+
+        if (index == candidates.size())
+            return;
+
+        // Take current element
+        if (candidates[index] <= target) {
+            temp.push_back(candidates[index]);
+
+            // Stay at same index because element can be reused
+            solve(index, candidates, target - candidates[index], temp);
+
+            temp.pop_back();
+        }
+
+        // Skip current element
+        solve(index + 1, candidates, target, temp);
+    }
+
+    vector<vector<int> > combinationSum(vector<int>& candidates, int target) {
+
+        vector<int> temp;
+
+        solve(0, candidates, target, temp);
+
+        return ans;
+    }
+};
