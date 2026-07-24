@@ -11,6 +11,16 @@ Don't take the current element.
 Move to the next index.
 
 
+Think of backtracking as:
+
+"Try one choice, explore completely. If it doesn't work (or after you're done exploring), undo the choice and try the next one."
+
+This is why it is called back-tracking:
+
+Go forward by making a choice.
+If needed, come back (undo the choice).
+Try another choice.
+
 
 class Solution {
 public:
