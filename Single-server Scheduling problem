@@ -1,0 +1,38 @@
+This is a single-server scheduling problem.
+
+Key idea
+Only one drone can use the landing pad at a time.
+If a drone arrives after the pad is free, it starts immediately.
+If it arrives while the pad is busy, it waits until the previous drone finishes.
+
+Maintain one variable:
+
+endTime = time when the landing pad becomes free.
+
+For each drone:
+
+startTime = max(arrivalTime[i], endTime)
+endTime = startTime + unloadTime[i]
+result[i] = endTime
+C++ Solution
+vector<long> droneCompletionTime(vector<int> arrivalTime, vector<int> unloadTime) {
+    vector<long> result;
+    long endTime = 0;
+
+    for (int i = 0; i < arrivalTime.size(); i++) {
+        long startTime = max((long)arrivalTime[i], endTime);
+        endTime = startTime + unloadTime[i];
+        result.push_back(endTime);
+    }
+
+    return result;
+}
+Example 1
+arrivalTime = [5]
+unloadTime  = [3]
+
+Drone starts at 5 and finishes at 8.
+
+Output:
+
+[8]
