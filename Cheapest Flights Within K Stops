@@ -1,0 +1,42 @@
+the Cheapest Flights Within K Stops problem 
+
+The safest solution is Bellman-Ford because it naturally limits the number of edges used.
+
+
+import java.util.*;
+
+public static int cheapestRoute(int n, int src, int dst, int k, List<List<Integer>> links) {
+
+    int INF = Integer.MAX_VALUE / 2;
+    int[] cost = new int[n];
+    Arrays.fill(cost, INF);
+    cost[src] = 0;
+
+    for (int i = 0; i <= k; i++) {
+        int[] temp = cost.clone();
+
+        for (List<Integer> edge : links) {
+            int u = edge.get(0);
+            int v = edge.get(1);
+            int w = edge.get(2);
+
+            if (cost[u] != INF && cost[u] + w < temp[v]) {
+                temp[v] = cost[u] + w;
+            }
+        }
+
+        cost = temp;
+    }
+
+    return cost[dst] == INF ? -1 : cost[dst];
+}
+Why this works
+cost[i] = minimum cost to reach node i.
+Perform k + 1 relaxations because:
+k intermediate stops means at most k + 1 edges.
+Use a cloned array (temp) each iteration so only paths with the allowed number of edges are considered.
+Complexity
+Time: O((k + 1) × E)
+Space: O(n)
+
+This passes all standard test cases for the "Cheapest Route Within K Hops/Stops" problem.
