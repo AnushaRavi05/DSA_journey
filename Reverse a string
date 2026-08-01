@@ -1,0 +1,90 @@
+For LeetCode 344. Reverse String, you should reverse the array of characters in-place.
+
+ Brute Force → Better → Optimal in C++.
+
+ 1. Brute Force (Extra Array)
+Create another array and fill it from the end.
+
+class Solution {
+public:
+    void reverseString(vector<char>& s) {
+        vector<char> temp;
+
+        for(int i = s.size() - 1; i >= 0; i--) {
+            temp.push_back(s[i]);
+        }
+
+        for(int i = 0; i < s.size(); i++) {
+            s[i] = temp[i];
+        }
+    }
+};
+
+
+| Complexity | Value |
+| ---------- | ----- |
+| Time       | O(n)  |
+| Space      | O(n)  |
+
+2. Better (Swap Using Temporary Variable)
+
+
+Swap first and last, then move inward.
+
+class Solution {
+public:
+    void reverseString(vector<char>& s) {
+        int left = 0;
+        int right = s.size() - 1;
+
+        while(left < right) {
+            char temp = s[left];
+            s[left] = s[right];
+            s[right] = temp;
+
+            left++;
+            right--;
+        }
+    }
+};
+
+ Complexity
+
+| Complexity | Value |
+| ---------- | ----- |
+| Time       | O(n)  |
+| Space      | O(1)  |
+
+ 3. Optimal (Two Pointers + `swap()`)
+
+This is the standard interview solution.
+
+
+class Solution {
+public:
+    void reverseString(vector<char>& s) {
+        int left = 0;
+        int right = s.size() - 1;
+
+        while(left < right) {
+            swap(s[left], s[right]);
+            left++;
+            right--;
+        }
+    }
+};
+
+Complexity
+
+| Complexity | Value |
+| ---------- | ----- |
+| Time       | O(n)  |
+| Space      | O(1)  |
+
+ Interview Answer
+
+* Brute force: use extra array → O(n) space.
+
+* Optimal: use two pointers (`left`, `right`) and swap elements until they meet → O(n) time and O(1) space.
+
+
