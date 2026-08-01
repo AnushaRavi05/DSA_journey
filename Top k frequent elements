@@ -1,3 +1,11 @@
+Counting frequencies: O(n)
+
+Putting numbers into buckets: O(n)
+
+Scanning buckets once: O(n)
+
+Total: O(n) time, which is the best possible because we must look at every element at least once.
+
 class Solution {
 public:
     vector<int> topKFrequent(vector<int>& nums, int k) {
