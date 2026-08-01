@@ -1,3 +1,10 @@
+unordered_set removes duplicates.
+
+num - 1 not found ⇒ start of a sequence.
+
+Extend sequence using currnum + 1.
+
+Keep the maximum length.
 class Solution {
 public:
     int longestConsecutive(vector<int>& nums) {
