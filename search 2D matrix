@@ -1,3 +1,14 @@
+Best Approach: Treat matrix as a 1D sorted array
+
+The matrix has m rows and n columns.
+
+For index mid in the imaginary 1D array:
+
+row = mid / n
+col = mid % n
+
+This converts the 1D index back to matrix coordinates.
+
 class Solution {
 public:
     bool searchMatrix(vector<vector<int>>& matrix, int target) {
