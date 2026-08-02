@@ -1,0 +1,137 @@
+Problem
+
+Input: sorted array arr, integer k, integer x
+
+Output: k elements closest to x.
+
+1. Brute Force Algorithm
+Steps
+
+Create an empty list temp.
+
+For each element arr[i]:
+
+Compute distance = |arr[i] - x|.
+
+Store (distance, arr[i]) in temp.
+
+Sort temp by distance.
+
+If distances are equal, smaller element comes first.
+
+Take the first k elements from temp.
+
+Sort those k elements in ascending order.
+
+Return the result.
+
+Complexity
+
+Time: O(n log n)
+
+Space: O(n)
+
+2. Max Heap Algorithm
+Steps
+
+Create a max heap that stores (distance, value).
+
+Traverse each element in the array.
+
+Compute distance = |arr[i] - x|.
+
+Insert (distance, arr[i]) into the heap.
+
+If heap size becomes greater than k, remove the top element (farthest element).
+
+After traversal, the heap contains k closest elements.
+
+Remove all elements from the heap into a result list.
+
+Sort the result list in ascending order.
+
+Return the result.
+
+Complexity
+
+Time: O(n log k)
+
+Space: O(k)
+
+3. Binary Search + Two Pointers Algorithm
+Steps
+
+Find the insertion position of x using binary search (lower_bound).
+
+Set:
+
+left = position - 1
+
+right = position
+
+Repeat k times:
+
+If left < 0, move right.
+
+Else if right >= n, move left.
+
+Else compare:
+
+|arr[left] - x|
+
+|arr[right] - x|
+
+If left is closer (or equal), decrement left.
+
+Otherwise increment right.
+
+The answer is the subarray from left + 1 to right - 1.
+
+Return those elements.
+
+Complexity
+
+Time: O(log n + k)
+
+Space: O(1)
+
+4. Optimal — Binary Search on Window
+Key Idea
+
+The answer is always a continuous window of size k.
+
+Steps
+
+Set:
+
+low = 0
+
+high = n - k
+
+While low < high:
+
+Compute mid = (low + high) / 2.
+
+Compare:
+
+leftDist = x - arr[mid]
+
+rightDist = arr[mid + k] - x
+
+If leftDist > rightDist:
+
+Move window right: low = mid + 1.
+
+Else:
+
+Keep window left: high = mid.
+
+After the loop, low is the starting index of the best window.
+
+Return elements from arr[low] to arr[low + k - 1].
+
+Complexity
+
+Time: O(log(n-k) + k)
+
+Space: O(1)
