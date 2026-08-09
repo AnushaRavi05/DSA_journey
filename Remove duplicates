@@ -15,3 +15,26 @@ public:
         return j+1;
     }
 };
+Pointer movement picture
+Initial:
+j
+↓
+[1,1,2,2,3]
+ i
+ ↓
+
+i=2 found new value 2:
+   j
+   ↓
+[1,2,2,2,3]
+     i
+     ↓
+
+i=4 found new value 3:
+     j
+     ↓
+[1,2,3,2,3]
+         i
+         ↓
+
+Think of j as “the end of the unique list”. Every time a new number appears, move j one step right and place that number there.
