@@ -29,3 +29,52 @@ public:
         return longest;
     }
 };
+
+Time Complexity
+
+Step
+
+	
+
+Complexity
+
+
+
+
+Create unordered_set from array
+
+	
+
+O(n)
+
+
+
+
+Loop through set elements
+
+	
+
+O(n)
+
+
+
+
+st.find(num-1) check
+
+	
+
+O(1) average
+
+
+
+
+while(st.find(currnum+1)) extensions
+
+	
+
+O(n) total
+
+Overall
+O(n)+O(n)+O(n)=O(n)
+
+Average-case time complexity = O(n).
