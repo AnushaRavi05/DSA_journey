@@ -1,0 +1,17 @@
+/**
+ * Definition for a binary tree node.
+
+class Solution {
+public:
+    int sumOfLeftLeaves(TreeNode* root) {
+        if(root->left==NULL)
+        return root->val;
+ TreeNode* sum=0;
+        while(root->left!=NULL){
+        sumOfLeftLeaves(root->left);
+        sum+=root->val;
+
+
+        }
+    return sum;}
+};
