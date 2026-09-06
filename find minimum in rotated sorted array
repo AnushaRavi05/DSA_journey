@@ -1,3 +1,24 @@
+The key idea is to compare nums[mid] with nums[high].
+Why does this work?
+
+Consider:
+
+[4, 5, 6, 7, 0, 1, 2]
+       ↑       ↑
+      mid     high
+
+Here:
+
+nums[mid] = 7
+nums[high] = 2
+
+Since:
+
+7 > 2
+
+the minimum must be to the right of mid.
+
+
 class Solution {
 public:
     int findMin(vector<int>& nums) {
