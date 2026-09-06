@@ -44,3 +44,9 @@ high = mid - 1;// too large, go left
 
     return ans;
 }
+|           | Condition       | Where to search     |
+| --------- | --------------- | ------------------- |
+| **Floor** | `arr[mid] <= x` | Save → go **right** |
+| **Floor** | `arr[mid] > x`  | Go **left**         |
+| **Ceil**  | `arr[mid] >= x` | Save → go **left**  |
+| **Ceil**  | `arr[mid] < x`  | Go **right**        |
