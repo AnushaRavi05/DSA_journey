@@ -1,0 +1,40 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int inspectionCost(vector<int>& machine, vector<int>& dependency, int limit) {
+    int cost = 0;
+    int n = machine.size();
+
+    for (int i = 0; i < n; i++) {
+        int currentMachine = machine[i];
+        int dep = dependency[i];
+
+        int distance = currentMachine - dep;
+
+        if (distance <= limit) {
+            cost++;
+        }
+    }
+
+    return cost;
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> machine(n), dependency(n);
+
+    for (int i = 0; i < n; i++)
+        cin >> machine[i];
+
+    for (int i = 0; i < n; i++)
+        cin >> dependency[i];
+
+    int limit;
+    cin >> limit;
+
+    cout << inspectionCost(machine, dependency, limit);
+
+    return 0;
+}
