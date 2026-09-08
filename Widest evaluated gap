@@ -1,0 +1,45 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int widestGap(vector<int>& arr) {
+    int n = arr.size();
+
+    // Store value with its original index
+    vector<pair<int, int>> v;
+
+    for (int i = 0; i < n; i++) {
+        v.push_back({arr[i], i});
+    }
+
+    // Sort by value
+    sort(v.begin(), v.end());
+
+    int ans = 0;
+
+    for (int i = 1; i < n; i++) {
+        int value1 = v[i - 1].first;
+        int index1 = v[i - 1].second;
+
+        int value2 = v[i].first;
+        int index2 = v[i].second;
+
+        int diff = value2 - value1;
+
+        // Adjacent in original array
+        if (abs(index2 - index1) == 1) {
+            diff = diff / 2;
+        }
+
+        ans = max(ans, diff);
+    }
+
+    return ans;
+}
+
+int main() {
+    vector<int> arr = {40, 20, 30, 10};
+
+    cout << widestGap(arr) << endl;
+
+    return 0;
+}
