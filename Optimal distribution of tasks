@@ -1,0 +1,31 @@
+bool canDistribute(vector<int>& a, int k, long long limit) {
+    int workers = 1;
+    long long current = 0;
+
+    for (int task : a) {
+        if (current + task <= limit) {
+            current += task;
+        } else {
+            workers++;
+            current = task;
+        }
+    }
+
+    return workers <= k;
+}
+
+long long optimalDistribution(vector<int>& a, int k) {
+    long long low = *max_element(a.begin(), a.end());
+    long long high = accumulate(a.begin(), a.end(), 0LL);
+
+    while (low < high) {
+        long long mid = low + (high - low) / 2;
+
+        if (canDistribute(a, k, mid))
+            high = mid;
+        else
+            low = mid + 1;
+    }
+
+    return low;
+}
