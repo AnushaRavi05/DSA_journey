@@ -1,0 +1,50 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int countSegments(vector<pair<int, int>>& points) {
+    int n = points.size();
+
+    if (n <= 1)
+        return 0;
+
+    vector<double> slopes;
+
+    // Step 1: Calculate all consecutive slopes
+    for (int i = 1; i < n; i++) {
+        int x1 = points[i - 1].first;
+        int y1 = points[i - 1].second;
+
+        int x2 = points[i].first;
+        int y2 = points[i].second;
+
+        double slope = (double)(y2 - y1) / (x2 - x1);
+
+        slopes.push_back(slope);
+    }
+
+    // Step 2: Compare slopes
+    int segments = 1;
+
+    for (int i = 1; i < slopes.size(); i++) {
+        if (slopes[i] != slopes[i - 1]) {
+            segments++;
+        }
+    }
+
+    return segments;
+}
+
+int main() {
+    vector<pair<int, int>> points = {
+        {1, 7},
+        {2, 6},
+        {3, 5},
+        {4, 4},
+        {5, 4}
+    };
+
+    cout << countSegments(points);
+
+    return 0;
+}
