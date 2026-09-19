@@ -1,0 +1,32 @@
+class Solution {
+public:
+    int leastInterval(vector<char>& tasks, int n) {
+
+        unordered_map<int, int> freq;
+
+        // Count frequency
+        for (char x : tasks) {
+            freq[x - 'A']++;
+        }
+
+        // Find maximum frequency
+        int maxfreq = 0;
+
+        for (auto x : freq) {
+            maxfreq = max(maxfreq, x.second);
+        }
+
+        // Count tasks having maximum frequency
+        int countmax = 0;
+
+        for (auto x : freq) {
+            if (x.second == maxfreq)
+                countmax++;
+        }
+
+        // Calculate required intervals
+        int answer = (maxfreq - 1) * (n + 1) + countmax;
+
+        return max((int)tasks.size(), answer);
+    }
+};
