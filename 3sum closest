@@ -33,3 +33,14 @@ public:
         return closest;
     }
 };
+
+
+Why does this approach work?
+Because the array is sorted:
+- Moving left to the right increases or maintains the sum.
+- Moving right to the left decreases or maintains the sum.
+This lets us search efficiently without checking every possible combination of three elements.
+
+Time complexity: \(O(n^2)\) — sorting takes \(O(n\log n)\), followed by the two-pointer search.
+
+Space complexity: \(O(1)\) auxiliary space for the two-pointer algorithm, excluding sorting implementation details.
