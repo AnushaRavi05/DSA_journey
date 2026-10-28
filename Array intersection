@@ -1,3 +1,13 @@
+Steps
+1. Create an unordered_set named st and store all elements of nums1.
+2. Create an empty vector<int> ans to store the result.
+3. Create another unordered_set<int> added to track elements already added to ans.
+4. Loop through every element of nums2.
+5. Check whether the current element exists in st.
+6. Check whether the current element is not already present in added.
+7. If both conditions are true, push the element into ans and insert it into added.
+8. Return ans.
+
 class Solution {
 public:
     vector<int> intersection(vector<int>& nums1, vector<int>& nums2) {
