@@ -1,0 +1,23 @@
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> arr = {33, 44, 55, 66, 77, 88};
+int minimum=INT_MAX;
+int n=arr.size();
+int merged;
+for(int i=0;i<n;i+=2)
+{
+  if(i+1<n)
+{
+merged=arr[i]*100+arr[i+1];
+}
+else
+{
+merged=arr[i];
+}
+
+minimum=min(merged,minimum)
+}
+return minimum;
+}
